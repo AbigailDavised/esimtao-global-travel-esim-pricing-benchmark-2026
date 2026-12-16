@@ -1,0 +1,67 @@
+{
+  "name": "esimtao-global-travel-esim-pricing-benchmark-2026",
+  "title": "Global Prepaid Travel eSIM Pricing and Allowance Benchmark 2026",
+  "description": "Normalized 6,690-plan prepaid travel eSIM benchmark snapshot across 251 destinations and 6 providers (with live 17,141-plan catalog continuously updated at https://esimtao.com/).",
+  "homepage": "https://esimtao.com/",
+  "version": "1.1.0",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "keywords": [
+    "travel",
+    "esim",
+    "roaming",
+    "telecom",
+    "pricing-benchmark",
+    "data-calculator"
+  ],
+  "contributors": [
+    {
+      "title": "EsimTao Research Desk",
+      "role": "author",
+      "path": "https://esimtao.com/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "EsimTao Live Travel eSIM Catalog (17,141 plans across 11 synced partner feeds)",
+      "path": "https://esimtao.com/"
+    },
+    {
+      "title": "Zenodo Archive (DOI: 10.5281/zenodo.24834504)",
+      "path": "https://zenodo.org/records/24834504"
+    }
+  ],
+  "resources": [
+    {
+      "name": "esim-pricing-benchmark-2026",
+      "path": "data.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "id", "type": "string", "description": "Unique deterministic plan identifier" },
+          { "name": "provider", "type": "string", "description": "Issuing eSIM provider name" },
+          { "name": "destination", "type": "string", "description": "Target country, territory, or region" },
+          { "name": "region", "type": "string", "description": "Broad geographic grouping" },
+          { "name": "data_amount", "type": "string", "description": "Nominal data allowance (e.g., 1GB, 10GB, Unlimited)" },
+          { "name": "validity_days", "type": "integer", "description": "Plan validity in calendar days" },
+          { "name": "price_usd", "type": "number", "description": "Retail USD price before optional promo codes" },
+          { "name": "price_per_gb_usd", "type": "number", "description": "Normalized USD price per GB (blank for unlimited)" },
+          { "name": "network_speed", "type": "string", "description": "Advertised radio access tier (4G/LTE, 5G)" },
+          { "name": "hotspot_supported", "type": "string", "description": "Tethering flag (yes or no)" },
+          { "name": "kyc_required", "type": "string", "description": "Identity document requirement flag (yes or no)" },
+          { "name": "source_url", "type": "string", "format": "uri", "description": "Direct HTTPS reference page on EsimTao" },
+          { "name": "source_name", "type": "string", "description": "Provider snapshot attribution label" },
+          { "name": "last_checked", "type": "date", "description": "ISO 8601 verification date (YYYY-MM-DD)" },
+          { "name": "notes", "type": "string", "description": "Routing or plan type qualifier" }
+        ]
+      }
+    }
+  ]
+}
