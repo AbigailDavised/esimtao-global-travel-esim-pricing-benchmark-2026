@@ -1,6 +1,6 @@
 ---
 license: cc-by-4.0
-pretty_name: Global Prepaid Travel eSIM Pricing and Allowance Benchmark 2026
+pretty_name: Global Prepaid Travel eSIM Pricing, FUP & Hotspot Benchmark 2026
 language:
 - en
 tags:
@@ -9,76 +9,54 @@ tags:
 - roaming
 - telecom
 - pricing-benchmark
+- fup
 - structured-reference
 size_categories:
-- 1K<n<10K
+- 10K<n<100K
 ---
 
-# Global Prepaid Travel eSIM Pricing and Allowance Benchmark 2026
+# Global Prepaid Travel eSIM Pricing, FUP & Hotspot Benchmark 2026
 
 **License**: Creative Commons Attribution 4.0 International (CC BY 4.0)  
-**Maintainer**: EsimTao Research Desk  
-**CSV Benchmark Snapshot Date**: 2026-12-04 (6,690 normalized plans across 251 destinations and 6 providers)  
-**Live Catalog Status (2026-12-16)**: 17,141 live plans across 11 synced partner feeds at [https://esimtao.com/](https://esimtao.com/)  
-**Zenodo DOI**: [10.5281/zenodo.24834504](https://zenodo.org/records/24834504)
+**Maintainer**: [EsimTao](https://esimtao.com/) Research Desk (`admin@esimtao.com`)  
+**Zenodo DOI**: [10.5281/zenodo.24834504](https://zenodo.org/records/24834504)  
+**Latest Live Index Release**: `2026-12-19` (**13,506** verified live feed plans across **176** destinations & **12** direct partner feeds; full catalog tracks **17,143** plans across **239** destinations)
 
-## Overview
+## Release Files
 
-This open tabular dataset records 6,690 prepaid travel eSIM data plans collected across 251 countries and multi-country regions from six active global eSIM providers: Jetpac, Yesim, Simbye, eTravelSim, Inbox eSIM, and Snoozim. Every row captures standardized USD pricing, validity duration in days, nominal data allowance, normalized cost per gigabyte, network speed tier, hotspot support, and KYC requirement flags.
+| File | Snapshot Date | Description |
+| :--- | :--- | :--- |
+| `price-index-2026-12-19.csv` | 2026-12-19 | Destination-level CC-BY 4.0 price index (176 destinations): plan count, provider count, floor/median $/GB (with anti-gaming `usableGb = min(dataGb, 2 * days)`), FUP disclosure %, and hotspot support %. |
+| `price-index-2026-12-19.json` | 2026-12-19 | Full structured JSON price index with global summary metrics and per-destination distributions. |
+| `freshness-2026-12-19.json` | 2026-12-19 | Per-provider sync timestamps, plan counts, and Fair Usage Policy (FUP) transparency telemetry. |
+| `data.csv` | 2026-12-04 | Reproducible v1.0 plan-level baseline snapshot (6,690 normalized plans across 251 destinations and 6 providers). |
 
-Prepaid travel eSIM pricing varies widely by destination and validity window. Researchers, telecom analysts, and travel developers can use this CSV directly to audit per-GB pricing curves, compare fixed-cap versus unlimited FUP bundles, estimate trip data burn via the [EsimTao trip data usage calculator](https://esimtao.com/calculator), or benchmark destination costs against live comparison tables such as the [Japan prepaid eSIM comparison table](https://esimtao.com/esim/japan) and the [verified free eSIM trial and promo directory](https://esimtao.com/deals). While `data.csv` preserves the reproducible 2026-12-04 6,690-row benchmark snapshot, the live catalog on [EsimTao](https://esimtao.com/) has since expanded to 17,141 plans across 11 synced partner feeds.
+## Key 2026-12-19 Live Index Findings
 
-## Provider Coverage Summary
+- **Verified Feed Pool**: **13,506** plans (7,634 fixed-data + 5,872 unlimited-tier) across **12** live feeds.
+- **Global Per-GB Pricing**: Floor **$0.32/GB**, Median **$2.26/GB**, P90 **$6.84/GB**.
+- **FUP & Throttling Transparency**: **90.5%** (12,223 plans) explicitly disclose speed/daily-cap terms; **1,283** unlimited plans omit daily throttle caps and are transparently flagged as `Unverified`.
+- **Hotspot / Tethering**: Supported on **99.6%** of verified plans.
+- **Japan Benchmark**: 379 verified plans across 11 providers (min $1.19, floor $0.53/GB, median $1.99/GB).
 
-| Provider | Plans Included | Lowest Plan Price (USD) | Unlimited-Tier Plans |
-| :--- | ---: | ---: | ---: |
-| Jetpac | 1,330 | $2.00 | 0 |
-| Yesim | 1,147 | $2.20 | 0 |
-| Simbye | 814 | $1.99 | 0 |
-| eTravelSim | 1,297 | $3.50 | 0 |
-| Inbox eSIM | 1,570 | $2.19 | 0 |
-| Snoozim | 532 | $4.99 | 0 |
+## Live API, MCP & Reference Links
 
-### Japan Route Benchmark Snapshot
+All endpoints below are public, read-only, and require no API key:
 
-Among 44 fixed-allowance Japan plans in this snapshot, the lowest normalized rate is **$0.53/GB** (Inbox eSIM, 50GB / 30 days at $26.69), while the median normalized rate sits at **$1.36/GB**. Full destination breakdowns are updated continuously at https://esimtao.com/esim/japan.
+- Open Data Hub (JSON / CSV / Dataset Schema): https://esimtao.com/data
+- Live Price Index (JSON): https://esimtao.com/data/price-index.json
+- Live Price Index (CSV): https://esimtao.com/data/price-index.csv
+- Live Feed Freshness: https://esimtao.com/data/freshness.json
+- 13-Language FUP & Hotspot Matrix: https://esimtao.com/guides/esim-hotspot-and-fup-matrix
+- Keyless Read-Only MCP Endpoint (Streamable HTTP JSON-RPC 2.0): https://esimtao.com/api/mcp
+- OpenAPI 3.1.0 Spec: https://esimtao.com/openapi.json
+- Pure Markdown Mirror Example: https://esimtao.com/md/esim/japan
+- Live Destination & Deals Reference on [EsimTao](https://esimtao.com/):
+  - https://esimtao.com/esim/japan
+  - https://esimtao.com/deals
+  - https://esimtao.com/calculator
+  - https://esimtao.com/devices-supported
 
-## Schema & Provenance Columns
+## Citation
 
-The file `data.csv` uses UTF-8 encoding, RFC 4180 quoting, and LF line endings with 15 columns:
-
-| Column | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `id` | string | Yes | Unique deterministic plan identifier (`esim-00001`). |
-| `provider` | string | Yes | Issuing eSIM provider name. |
-| `destination` | string | Yes | Target country, territory, or multi-country region name. |
-| `region` | string | Yes | Broad geographic grouping (Asia, Europe, Americas, Global, etc.). |
-| `data_amount` | string | Yes | Nominal data cap (`1GB`, `10GB`, `Unlimited`). |
-| `validity_days` | integer | Yes | Plan validity window in calendar days. |
-| `price_usd` | number | Yes | Retail USD price before optional promo codes. |
-| `price_per_gb_usd` | number | Optional | Price divided by nominal GB cap (blank for unlimited plans). |
-| `network_speed` | string | Yes | Advertised radio access tier (`4G/LTE`, `5G`). |
-| `hotspot_supported` | string | Yes | Tethering flag (`yes` or `no`). |
-| `kyc_required` | string | Yes | Identity document requirement flag (`yes` or `no`). |
-| `source_url` | URL | Yes | Direct HTTPS reference page on EsimTao for live verification. |
-| `source_name` | string | Yes | Provider snapshot attribution label. |
-| `last_checked` | date | Yes | ISO 8601 verification date (`YYYY-MM-DD`). |
-| `notes` | string | Optional | Routing or plan type qualifier. |
-
-## Methodology & Limitations
-
-1. **Snapshot Normalization**: Raw provider catalog feeds are deduplicated by provider, destination, data cap, and validity period, then normalized to USD.
-2. **No Affiliate Tracking**: All `source_url` entries point to clean HTTPS reference routes without redirect wrappers or affiliate query strings.
-3. **Point-in-Time Scope**: Telecom tariffs and carrier roaming agreements change frequently. Treat each row as a point-in-time record valid as of `last_checked`. For current zero-cost starter trials, bank-card roaming perks, and carrier deprecation alerts, inspect https://esimtao.com/deals or the main index at https://esimtao.com/.
-
-## Suggested Citation
-
-```bibtex
-@dataset{
-  esimtao_global_travel_esim_pricing_benchmark_2026,
-  author       = {{EsimTao Research Desk}},
-  title        = {{Global Prepaid Travel eSIM Pricing and Allowance Benchmark 2026}},
-  year         = {2026},
-  url          = {https://esimtao.com/}
-}
-```
+> EsimTao Research Desk (2026). *Global Prepaid Travel eSIM Pricing, FUP & Hotspot Benchmark 2026* (v2.0, 2026-12-19). CC BY 4.0. https://esimtao.com/data | DOI: https://doi.org/10.5281/zenodo.24834504
