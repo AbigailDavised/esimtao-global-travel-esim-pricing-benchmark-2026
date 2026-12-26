@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this benchmark dataset in research, journalism, or AI evaluation, please cite it using the metadata below."
+title: "EsimTao Global Travel eSIM Pricing & FUP Benchmark (Q1 2027)"
+type: dataset
+version: "2027.1.20261223"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25659137"
+license: CC-BY-4.0
+license-url: "https://creativecommons.org/licenses/by/4.0/"
+url: "https://esimtao.com/data"
+repository-code: "https://github.com/AbigailDavised/esimtao-global-travel-esim-pricing-benchmark-2026"
+authors:
+  - name: "EsimTao Telecom & AI Research Desk"
+    website: "https://esimtao.com/about"
+abstract: >-
+  Commission-neutral, machine-readable CC-BY 4.0 aggregate dataset derived from
+  EsimTao's verified telecom audit pipeline (30,640 partner-feed verified plans
+  across 19 direct carrier feeds: 5 runtime 6-hour SWR APIs and 14 versioned
+  partner snapshots; reconciled within 34,225 total indexed catalog entries).
+  Covers 176 verified destinations, four standardized traveler scenario baskets
+  (3GB/7d, 10GB/15d, 20GB/30d, 50GB/30d + Verified Hotspot), provider-level FUP
+  throttling and hotspot disclosures, and pre-aggregated regional and digital
+  nomad summaries. Contains zero raw third-party SKU dumps and zero affiliate
+  tracking URLs.
+keywords:
+  - eSIM
+  - travel eSIM
+  - telecom pricing index
+  - fair usage policy
+  - FUP throttling
+  - mobile hotspot
+  - zero eKYC
+  - digital nomad
+  - model context protocol
+references:
+  - type: dataset
+    title: "EsimTao Global Travel eSIM Benchmark (2026 Snapshot Record)"
+    doi: "10.5281/zenodo.24834504"
+    url: "https://zenodo.org/records/24834504"

@@ -1,0 +1,377 @@
+{
+  "profile": "tabular-data-package",
+  "name": "esimtao-q1-2027-global-travel-esim-open-benchmark",
+  "title": "EsimTao Q1 2027 Global Travel eSIM Price Index, 4-Basket Scenarios & 19-Feed FUP Matrix",
+  "description": "Commission-neutral, copyright-safe CC-BY 4.0 aggregate dataset covering 176+ destinations, 4 standardized buyer scenario baskets across all verified destinations, 19 direct partner carrier feeds (5 SWR 6h + 14 versioned snapshots), and pre-aggregated regional / digital nomad summaries.",
+  "version": "2027.1.20261223",
+  "created": "2026-12-23T13:46:02.853Z",
+  "homepage": "https://esimtao.com/data",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "EsimTao Telecom & AI Research Desk",
+      "role": "author",
+      "path": "https://esimtao.com/about"
+    }
+  ],
+  "keywords": [
+    "eSIM",
+    "travel-esim",
+    "telecom-pricing-index",
+    "fair-usage-policy",
+    "FUP-throttling",
+    "mobile-hotspot",
+    "zero-ekyc",
+    "digital-nomad",
+    "model-context-protocol",
+    "open-benchmark"
+  ],
+  "resources": [
+    {
+      "name": "destination-price-index",
+      "path": "destination-price-index.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "Per-destination region, plan/provider counts, fixed vs unlimited counts, floor/median/P90 USD/usable GB, Zero-eKYC %, Hotspot %, FUP disclosure %, and 5G % across all verified destinations.",
+      "schema": {
+        "fields": [
+          {
+            "name": "destination",
+            "type": "string"
+          },
+          {
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "name": "iso",
+            "type": "string"
+          },
+          {
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "name": "plan_count",
+            "type": "integer"
+          },
+          {
+            "name": "provider_count",
+            "type": "integer"
+          },
+          {
+            "name": "fixed_plan_count",
+            "type": "integer"
+          },
+          {
+            "name": "unlimited_plan_count",
+            "type": "integer"
+          },
+          {
+            "name": "min_list_price_usd",
+            "type": "number"
+          },
+          {
+            "name": "min_net_price_usd",
+            "type": "number"
+          },
+          {
+            "name": "floor_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "median_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "p90_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "zero_ekyc_pct",
+            "type": "string"
+          },
+          {
+            "name": "hotspot_supported_pct",
+            "type": "string"
+          },
+          {
+            "name": "fup_disclosed_pct",
+            "type": "number"
+          },
+          {
+            "name": "unverified_unlimited_count",
+            "type": "integer"
+          },
+          {
+            "name": "pct_5g",
+            "type": "number"
+          },
+          {
+            "name": "updated_at",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "scenario-baskets-all-destinations",
+      "path": "scenario-baskets-all-destinations.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "All verified destinations x 4 standardized buyer scenario baskets (3GB/7d, 10GB/15d, 20GB/30d, 50GB/30d+Verified Hotspot) with eligible counts, floor/median net USD, net USD/day, net USD/GB, leading provider, discount %, and masked promo hint.",
+      "schema": {
+        "fields": [
+          {
+            "name": "destination",
+            "type": "string"
+          },
+          {
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "name": "iso",
+            "type": "string"
+          },
+          {
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "name": "basket_id",
+            "type": "string"
+          },
+          {
+            "name": "basket_label",
+            "type": "string"
+          },
+          {
+            "name": "min_data_gb",
+            "type": "integer"
+          },
+          {
+            "name": "min_validity_days",
+            "type": "integer"
+          },
+          {
+            "name": "requires_hotspot",
+            "type": "boolean"
+          },
+          {
+            "name": "eligible_plan_count",
+            "type": "integer"
+          },
+          {
+            "name": "min_net_price_usd",
+            "type": "number"
+          },
+          {
+            "name": "median_net_price_usd",
+            "type": "number"
+          },
+          {
+            "name": "min_net_usd_per_day",
+            "type": "number"
+          },
+          {
+            "name": "min_net_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "median_net_usd_per_day",
+            "type": "number"
+          },
+          {
+            "name": "median_net_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "leading_provider",
+            "type": "string"
+          },
+          {
+            "name": "discount_applied_pct",
+            "type": "number"
+          },
+          {
+            "name": "masked_promo_hint",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "provider-fup-hotspot-matrix",
+      "path": "provider-fup-hotspot-matrix.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "19 direct partner feeds audit: plan counts, daily FUP high-speed caps, post-cap throttle speeds, Unverified Unlimited count & %, Hotspot %, Zero-eKYC %, KYC-required %, floor USD/GB, and feed sync mode.",
+      "schema": {
+        "fields": [
+          {
+            "name": "provider",
+            "type": "string"
+          },
+          {
+            "name": "provider_slug",
+            "type": "string"
+          },
+          {
+            "name": "provider_url",
+            "type": "string"
+          },
+          {
+            "name": "refresh_mode",
+            "type": "string"
+          },
+          {
+            "name": "total_plans",
+            "type": "integer"
+          },
+          {
+            "name": "fixed_plans",
+            "type": "integer"
+          },
+          {
+            "name": "unlimited_plans",
+            "type": "integer"
+          },
+          {
+            "name": "disclosed_unlimited_count",
+            "type": "integer"
+          },
+          {
+            "name": "unverified_unlimited_count",
+            "type": "integer"
+          },
+          {
+            "name": "unverified_unlimited_pct",
+            "type": "number"
+          },
+          {
+            "name": "fup_disclosure_status",
+            "type": "string"
+          },
+          {
+            "name": "daily_caps_gb",
+            "type": "string"
+          },
+          {
+            "name": "post_cap_speeds",
+            "type": "string"
+          },
+          {
+            "name": "has_no_daily_cap_rule",
+            "type": "boolean"
+          },
+          {
+            "name": "hotspot_supported_pct",
+            "type": "string"
+          },
+          {
+            "name": "zero_ekyc_pct",
+            "type": "string"
+          },
+          {
+            "name": "kyc_required_pct",
+            "type": "string"
+          },
+          {
+            "name": "floor_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "oldest_verified_at",
+            "type": "string"
+          },
+          {
+            "name": "latest_verified_at",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "regional-summary-2027q1",
+      "path": "regional-summary-2027q1.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "description": "Pre-aggregated regional medians, plan/destination/provider counts, Zero-eKYC %, Hotspot %, FUP disclosure %, and Unverified Unlimited statistics. Companion JSON also includes headlineStats, Top 20 travel 4-basket table, and Top 15 30d+ digital nomad value destinations.",
+      "schema": {
+        "fields": [
+          {
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "name": "destination_count",
+            "type": "integer"
+          },
+          {
+            "name": "unique_plan_count",
+            "type": "integer"
+          },
+          {
+            "name": "provider_count",
+            "type": "integer"
+          },
+          {
+            "name": "fixed_plan_count",
+            "type": "integer"
+          },
+          {
+            "name": "unlimited_plan_count",
+            "type": "integer"
+          },
+          {
+            "name": "floor_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "median_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "p90_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "median_of_dest_medians_usd_per_gb",
+            "type": "number"
+          },
+          {
+            "name": "zero_ekyc_pct",
+            "type": "string"
+          },
+          {
+            "name": "hotspot_supported_pct",
+            "type": "string"
+          },
+          {
+            "name": "fup_disclosed_pct",
+            "type": "number"
+          },
+          {
+            "name": "unverified_unlimited_count",
+            "type": "integer"
+          },
+          {
+            "name": "unverified_unlimited_pct",
+            "type": "number"
+          },
+          {
+            "name": "pct_5g",
+            "type": "number"
+          }
+        ]
+      }
+    }
+  ]
+}

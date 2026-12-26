@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "domain": "esimtao.com",
+  "brand": "EsimTao",
+  "slug": "esimtao-global-travel-esim-pricing-benchmark-2027-q1",
+  "title": "EsimTao Global Travel eSIM Pricing & FUP Benchmark (Q1 2027)",
+  "version": "2027.1.20261223",
+  "observation_window": "2026-12-10 to 2026-12-23",
+  "description": "Commission-neutral CC-BY 4.0 travel eSIM pricing, 4-basket scenario, and 19-feed FUP/hotspot transparency benchmark covering 30,640 partner-verified plans across 176 destinations (observation window 2026-12-10 to 2026-12-23).",
+  "category": "Travel & Telecom / Independent eSIM Comparison & Data Planning",
+  "license": "cc-by-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "zenodo_doi": "10.5281/zenodo.25659137",
+  "previous_zenodo_doi": "10.5281/zenodo.24834504",
+  "target_url": "https://esimtao.com/data",
+  "related_urls": [
+    "https://esimtao.com/data",
+    "https://esimtao.com/guides/esim-hotspot-and-fup-matrix",
+    "https://esimtao.com/mcp-guide",
+    "https://esimtao.com/providers",
+    "https://esimtao.com/calculator",
+    "https://github.com/AbigailDavised/esimtao-global-travel-esim-pricing-benchmark-2026"
+  ],
+  "keywords": [
+    "esim",
+    "travel-esim",
+    "telecom-pricing",
+    "fair-usage-policy",
+    "fup-throttling",
+    "mobile-hotspot",
+    "zero-ekyc",
+    "digital-nomad",
+    "open-data"
+  ],
+  "creators": [
+    {
+      "name": "EsimTao Telecom & AI Research Desk",
+      "affiliation": "EsimTao (esimtao.com)"
+    }
+  ],
+  "files": [
+    "README.md",
+    "data.csv",
+    "CHANGELOG.md",
+    "dataset-manifest.json",
+    "CITATION.cff",
+    "datapackage.json",
+    "destination-price-index.csv",
+    "destination-price-index.json",
+    "scenario-baskets-all-destinations.csv",
+    "scenario-baskets-all-destinations.json",
+    "provider-fup-hotspot-matrix.csv",
+    "provider-fup-hotspot-matrix.json",
+    "regional-summary-2027q1.csv",
+    "regional-summary-2027q1.json",
+    "hf-space/index.html",
+    "wikidata-item.json"
+  ],
+  "created_at": "2026-12-26T14:20:00.000Z"
+}

@@ -1,3 +1,13 @@
+## Q1 2027 Release (`2027-q1/`)
+
+- **Archival Zenodo DOI**: [https://doi.org/10.5281/zenodo.25659137](https://doi.org/10.5281/zenodo.25659137) ([Zenodo Record](https://zenodo.org/records/25659137))
+- **Hugging Face Dataset**: [gamny/esimtao-global-travel-esim-pricing-benchmark-2027-q1](https://huggingface.co/datasets/gamny/esimtao-global-travel-esim-pricing-benchmark-2027-q1)
+- **Observation Window**: `2026-12-10` to `2026-12-23` | **Scope**: 30,640 partner-feed verified travel eSIM plans across 19 direct carrier feeds and 176 verified destinations (4 standardized buyer baskets across all 176 destinations = 704 scenario rows; 19-feed FUP/hotspot/Zero-eKYC audit; regional medians & Top 15 30-day+ digital nomad value ranking)
+- **Live Open Data Hub**: [https://esimtao.com/data](https://esimtao.com/data) | **License**: CC BY 4.0
+- See [`2027-q1/README.md`](./2027-q1/README.md) for the full Q1 2027 codebook, methodology, and BibTeX citation.
+
+---
+
 ---
 license: cc-by-4.0
 pretty_name: Global Prepaid Travel eSIM Pricing, FUP & Hotspot Benchmark 2026
